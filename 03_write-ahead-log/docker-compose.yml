@@ -1,0 +1,20 @@
+name: write-ahead-log
+
+services:
+  kvstore:
+    build: ./kvstore
+    image: pods/kvstore
+    container_name: kvstore
+    command:
+      - "python"
+      - "-m"
+      - "gunicorn"
+      - "main:app"
+      - "--bind"
+      - "0.0.0.0:42000"
+      - "--config"
+      - "python:config"
+    ports:
+      - "42000:42000"
+    volumes:
+      - ./kvstore/logs:/app/logs
