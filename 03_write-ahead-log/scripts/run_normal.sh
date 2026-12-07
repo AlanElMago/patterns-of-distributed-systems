@@ -26,5 +26,4 @@ echo "==> kvstore is up"
 echo "==> Running load generator (no interruptions)"
 python3 scripts/load_generator.py --filepath traces/traces.csv --num-threads 4
 
-echo
 echo "==> Done. Inspect kvstore/logs/wal.log and kvstore/logs/app.log."

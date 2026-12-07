@@ -1,4 +1,6 @@
-logconfig_dict = {  # pyright: ignore[reportUnknownVariableType]
+from typing import Final
+
+LOGGING: Final[dict] = {
     'version': 1,
     'disable_existing_loggers': False,
     'root': {'level': 'INFO', 'handlers': []},
@@ -28,23 +30,23 @@ logconfig_dict = {  # pyright: ignore[reportUnknownVariableType]
         },
     },
     'loggers': {
-        'gunicorn.access': {
+        'uvicorn.access': {
             'level': 'INFO',
             'handlers': ['access'],
             'propagate': True,
-            'qualname': 'gunicorn.access',
+            'qualname': 'uvicorn.access',
         },
-        'gunicorn.error': {
+        'uvicorn.error': {
             'level': 'INFO',
             'handlers': ['app'],
             'propagate': True,
-            'qualname': 'gunicorn.error',
+            'qualname': 'uvicorn.error',
         },
-        'gunicorn.app': {
-            'level': 'DEBUG',
+        'uvicorn.app': {
+            'level': 'INFO',
             'handlers': ['app'],
             'propagate': True,
-            'qualname': 'gunicorn.app',
+            'qualname': 'uvicorn.app',
         },
     },
 }

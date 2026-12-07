@@ -1,4 +1,4 @@
-FROM python:3.12-alpine
+FROM python:3.13.18-alpine
 
 WORKDIR /app
 COPY requirements.txt .
@@ -10,7 +10,4 @@ RUN chown -R python:python /app
 
 USER python
 
-CMD ["python", \
-     "-m", "gunicorn", "main:app", \
-     "--bind", "0.0.0.0:42000", \
-     "--config", "python:config"]
+CMD ["python", "main.py"]

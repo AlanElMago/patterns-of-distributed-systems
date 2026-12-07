@@ -6,7 +6,9 @@ import time
 from collections.abc import Generator
 from typing import Any
 
-log = logging.getLogger('gunicorn.app')
+log = logging.getLogger('uvicorn.app')
+
+
 
 
 class WALEntry:
@@ -18,6 +20,8 @@ class WALEntry:
         self.idx       = idx
         self.timestamp = timestamp
         self.data      = data
+
+
 
 
 class WriteAheadLog:
@@ -48,6 +52,8 @@ class WriteAheadLog:
         self._curr_idx += 1
 
     def replay(self) -> Generator[WALEntry, None, None]:
+        log.info('replaying write-ahead log...')
+
         self._file.seek(0)
         curr_pos = 0
 
@@ -81,6 +87,8 @@ class WriteAheadLog:
                 self._handle_truncated_entry(pos=curr_pos)
 
                 break
+
+        log.info('write-ahead log replay complete')
 
     @classmethod
     def build(cls, path: str) -> 'WriteAheadLog':

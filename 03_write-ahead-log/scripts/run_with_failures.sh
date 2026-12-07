@@ -31,7 +31,7 @@ python3 scripts/load_generator.py --filepath traces/traces.csv --num-threads 4 &
 LOAD_PID=$!
 
 for i in 1 2 3; do
-  sleep 2
+  sleep 3
   echo "==> [cycle $i] docker compose kill kvstore"
   docker compose kill kvstore
 
@@ -46,6 +46,5 @@ done
 echo "==> Waiting for load generator to finish"
 wait "$LOAD_PID"
 
-echo
 echo "==> Done. Inspect kvstore/logs/wal.log and kvstore/logs/app.log to see recovery in action."
-echo "==> Adjust the 'sleep 2' between cycles if your traces.csv runs faster/slower than expected."
+echo "==> Adjust the 'sleep 3' between cycles if your traces.csv runs faster/slower than expected."

@@ -8,6 +8,8 @@ K = TypeVar('K')
 V = TypeVar('V')
 
 
+
+
 class KVStore(Generic[K, V]):
     _kv:  dict[K, V]
     _wal: WriteAheadLog
@@ -24,7 +26,7 @@ class KVStore(Generic[K, V]):
         self._kv[key] = value
 
     @classmethod
-    def build(cls) -> 'KVStore':
+    def build(cls) -> 'KVStore[K, V]':
         wal = WriteAheadLog.build(WAL_FILEPATH)
         kv: dict[K, V] = {
             entry.data['key']: entry.data['value'] for entry in wal.replay()

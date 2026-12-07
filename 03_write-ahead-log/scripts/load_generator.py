@@ -84,4 +84,4 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=N_THREADS) as executor:
 
 for color in colors:
     response = requests.get(f'{BASE_URL}/{color}')
-    print(f'{color}: {response.status_code} {response.text}', end='')
+    print(f'{color}: {response.status_code} {response.text}')
