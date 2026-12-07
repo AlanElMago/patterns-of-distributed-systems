@@ -3,7 +3,7 @@ name: write-ahead-log
 services:
   kvstore:
     build: ./kvstore
-    image: pods/kvstore
+    image: pods/kvstore:ch03
     container_name: kvstore
     command: python main.py
     ports:
