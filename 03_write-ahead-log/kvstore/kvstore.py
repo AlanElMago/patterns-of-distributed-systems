@@ -1,8 +1,9 @@
+from pathlib import Path
 from typing import Generic, TypeVar
 
 from writeaheadlog import WriteAheadLog
 
-WAL_FILEPATH = 'logs/wal.log'
+WAL_FILEPATH = Path('logs') / 'wal.log'
 
 K = TypeVar('K')
 V = TypeVar('V')

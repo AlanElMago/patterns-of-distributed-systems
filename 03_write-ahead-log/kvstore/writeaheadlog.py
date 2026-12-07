@@ -4,6 +4,7 @@ import os
 import pickle
 import time
 from collections.abc import Generator
+from pathlib import Path
 from typing import Any
 
 log = logging.getLogger('uvicorn.app')
@@ -91,7 +92,7 @@ class WriteAheadLog:
         log.info('write-ahead log replay complete')
 
     @classmethod
-    def build(cls, path: str) -> 'WriteAheadLog':
+    def build(cls, path: Path) -> 'WriteAheadLog':
         file = open(path, 'a+b')  # ruff: ignore[SIM115]
 
         return cls(file)
