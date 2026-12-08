@@ -19,9 +19,6 @@ class WALEntry:
     timestamp: int
     data:      Any
 
-
-
-
 class WriteAheadLog:
     _curr_idx: int
     _file:     io.BufferedRandom
@@ -45,6 +42,7 @@ class WriteAheadLog:
         self._file.write(entry_len)
         self._file.write(entry_bytes)
         self._file.flush()
+
         os.fsync(self._file)
 
         self._curr_idx += 1

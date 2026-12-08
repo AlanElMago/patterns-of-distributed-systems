@@ -70,7 +70,7 @@ class RootEndpoint(HTTPEndpoint):
 
     async def put(self, req: Request[AppState]) -> JSONResponse:
         try:
-            data  = cast(dict[str, int], await req.json())
+            data: dict[str, int] = await req.json()
             value = data.get('value')
         except (AttributeError, TypeError, JSONDecodeError):
             status_code = HTTPStatus.BAD_REQUEST
@@ -83,7 +83,7 @@ class RootEndpoint(HTTPEndpoint):
             raise HTTPException(status_code, detail)
 
         kvstore = req.state['kvstore']
-        key = req.path_params.get('key')
+        key     = req.path_params.get('key')
 
         if key is None:
             status_code = HTTPStatus.BAD_REQUEST
@@ -107,7 +107,7 @@ class RootEndpoint(HTTPEndpoint):
 class AddEndpoint(HTTPEndpoint):
     async def put(self, req: Request[AppState]) -> JSONResponse:
         try:
-            data  = cast(dict[str, int], await req.json())
+            data: dict[str, int] = await req.json())
             value = data.get('value')
         except (AttributeError, TypeError, JSONDecodeError):
             status_code = HTTPStatus.BAD_REQUEST
@@ -150,9 +150,9 @@ routes = [
 
 
 app = Starlette(
-    routes=routes,
-    exception_handlers=exception_handlers,
-    lifespan=lifespan
+    routes   = routes,
+    lifespan = lifespan,
+    exception_handlers = exception_handlers
 )
 
 def main() -> None:
