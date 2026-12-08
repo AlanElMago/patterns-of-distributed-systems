@@ -1,6 +1,7 @@
 import argparse
 import csv
 import random
+from pathlib import Path
 from typing import cast
 
 parser = argparse.ArgumentParser(
@@ -21,8 +22,8 @@ _ = parser.add_argument(
 args = parser.parse_args()
 
 NUM_TRACES      = cast(int, args.num_traces)
-TRACE_FILEPATH  = f'traces/{cast(str, args.trace_name)}.csv'
-TOTALS_FILEPATH = f'traces/{cast(str, args.trace_name)}_totals.csv'
+TRACE_FILEPATH  = Path('traces') / f'{cast(str, args.trace_name)}.csv'
+TOTALS_FILEPATH = Path('traces') / f'{cast(str, args.trace_name)}_totals.csv'
 
 operation_dict: dict[str, float] = {
 #   operation  weight
