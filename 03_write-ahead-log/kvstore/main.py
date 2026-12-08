@@ -107,7 +107,7 @@ class RootEndpoint(HTTPEndpoint):
 class AddEndpoint(HTTPEndpoint):
     async def put(self, req: Request[AppState]) -> JSONResponse:
         try:
-            data: dict[str, int] = await req.json())
+            data: dict[str, int] = await req.json()
             value = data.get('value')
         except (AttributeError, TypeError, JSONDecodeError):
             status_code = HTTPStatus.BAD_REQUEST
