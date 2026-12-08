@@ -10,14 +10,16 @@ parser = argparse.ArgumentParser(
 )
 _ = parser.add_argument(
     '--filepath',
-    type=str,
-    default='traces/traces.csv',
-    help="Path to the CSV trace file (default: 'traces/trace.csv')")
+    type    = str,
+    default = 'traces/traces.csv',
+    help    = "Path to the CSV trace file (default: 'traces/trace.csv')"
+)
 _ = parser.add_argument(
     '--num-threads',
-    type=int,
-    default=4,
-    help="Number of threads to use (default: 4)")
+    type    = int,
+    default = 4,
+    help    = "Number of threads to use (default: 4)"
+)
 args = parser.parse_args()
 
 FILEPATH  = cast(str, args.filepath)
@@ -41,7 +43,7 @@ def request_with_retry(
 ):
     while True:
         try:
-            return session.request(method=method, url=url, **kwargs)
+            return session.request(method, url, **kwargs)
         except requests.exceptions.ConnectionError:
             continue  # connection was reset/aborted, keep retrying
 
@@ -53,18 +55,18 @@ def run(batch: list[tuple[str, str, int]]):
     for operation, color, increment in batch:
         if operation == 'GET':
             _ = request_with_retry(
-                session=session,
-                method='GET',
-                url=f'{BASE_URL}/{color}',
-                timeout=REQUEST_TIMEOUT
+                session = session,
+                method  = 'GET',
+                url     = f'{BASE_URL}/{color}',
+                timeout = REQUEST_TIMEOUT
             )
         else:  # operation == 'PUT'
             _ = request_with_retry(
-                session=session,
-                method='PUT',
-                url=f'{BASE_URL}/add/{color}',
-                timeout=REQUEST_TIMEOUT,
-                json={'value': increment}
+                session = session,
+                method  = 'PUT',
+                url     = f'{BASE_URL}/add/{color}',
+                timeout = REQUEST_TIMEOUT,
+                json    = {'value': increment}
             )
 
 with open(FILEPATH, 'r') as f:

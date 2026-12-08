@@ -8,17 +8,19 @@ parser = argparse.ArgumentParser(
 )
 _ = parser.add_argument(
     '--num-traces',
-    type=int,
-    default=10_000,
-    help='Number of trace rows to generate (default: 10000)')
+    type    = int,
+    default = 10_000,
+    help    = 'Number of trace rows to generate (default: 10000)'
+)
 _ = parser.add_argument(
     '--trace-name',
-    type=str,
-    default='traces',
-    help="Base name for output files (default: 'traces')")
+    type    = str,
+    default = 'traces',
+    help    = "Base name for output files (default: 'traces')"
+)
 args = parser.parse_args()
 
-NUM_TRACES = cast(int, args.num_traces)
+NUM_TRACES      = cast(int, args.num_traces)
 TRACE_FILEPATH  = f'traces/{cast(str, args.trace_name)}.csv'
 TOTALS_FILEPATH = f'traces/{cast(str, args.trace_name)}_totals.csv'
 
