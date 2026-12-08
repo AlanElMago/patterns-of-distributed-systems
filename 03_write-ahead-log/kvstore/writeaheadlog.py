@@ -4,6 +4,7 @@ import os
 import pickle
 import time
 from collections.abc import Generator
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -12,15 +13,11 @@ log = logging.getLogger('uvicorn.app')
 
 
 
+@dataclass
 class WALEntry:
     idx:       int
     timestamp: int
     data:      Any
-
-    def __init__(self, idx: int, timestamp: int, data: Any):
-        self.idx       = idx
-        self.timestamp = timestamp
-        self.data      = data
 
 
 
