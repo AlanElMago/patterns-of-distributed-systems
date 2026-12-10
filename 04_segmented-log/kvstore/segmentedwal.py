@@ -165,7 +165,7 @@ class SegmentedWAL:
             if curr_segment.offset_idx >= SEGMENT_SIZE:
                 curr_segment.close()
 
-                log.info(f'write-ahead-log {path.name} replay complete')
+            log.info(f'write-ahead-log {path.name} replay complete')
 
         if curr_segment is not None:
             self._curr_segment = curr_segment
