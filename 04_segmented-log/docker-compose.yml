@@ -1,0 +1,13 @@
+name: segmented-log
+
+services:
+  kvstore:
+    build: ./kvstore
+    image: pods/kvstore:ch04
+    container_name: kvstore
+    command: python main.py
+    ports:
+      - "42000:42000"
+    volumes:
+      - ./kvstore/logs:/app/logs
+      - ./kvstore/segments:/app/segments
